@@ -1,0 +1,6 @@
+services:
+  - type: web
+    runtime: static
+    name: siddesh-sandhya-wedding
+    buildCommand: sh build.sh
+    staticPublishPath: ./public
