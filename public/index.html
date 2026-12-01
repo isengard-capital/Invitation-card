@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Siddesh &amp; Sandhya · Wedding Invitation</title>
-<meta name="description" content="Siddesh weds Sandhya · Wedding Muhurtham Thursday, 25 February 2027 at 11:35 a.m. · Sanghanikethana (Sumangala Hall), Mangaluru.">
-<meta name="theme-color" content="#2d4330">
-<!-- Link preview (WhatsApp, iMessage, etc.). After deploying, change og:image to the full address, e.g. https://your-site.onrender.com/og-image.jpg -->
+<meta name="description" content="Siddesh weds Sandhya · Wedding Muhurtham Thursday, 25 February 2027 at 11:35 a.m., Sanghanikethana (Sumangala Hall), Mangaluru · Celebrations in Belgaum and Mangaluru, 22 – 27 February 2027.">
+<meta name="theme-color" content="#2c3b2c">
+<!-- Link preview (WhatsApp, iMessage, etc.). On Render, build.sh fills in the full address automatically. -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Siddesh &amp; Sandhya · Wedding Invitation">
 <meta property="og:description" content="Thursday, 25 February 2027 · Mangaluru. Tap to open your invitation.">
@@ -15,10 +15,10 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/great-vibes-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
-<noscript><style>.cover{display:none!important}html.is-closed,html.is-closed body{overflow:auto!important;height:auto!important}.card,.rv,.foot{opacity:1!important;transform:none!important;translate:none!important}</style></noscript>
+<noscript><style>.cover{display:none!important}html.is-closed,html.is-closed body{overflow:auto!important;height:auto!important}.card,.rv{opacity:1!important;transform:none!important;translate:none!important;filter:none!important}.ev-body{grid-template-rows:1fr!important}</style></noscript>
 <script>
   // Safety net: if the script below fails to load, never leave guests stuck on the cover.
   addEventListener('load', function () {
@@ -32,22 +32,39 @@
 <div class="stage" aria-hidden="true"></div>
 
 <!-- =================================================================
-     COVER: the closed card. Tap anywhere (or the seal) to open it.
+     COVER: a sealed gatefold card with a belly band. Tap to open.
      ================================================================= -->
 <div class="cover" id="cover">
-  <div class="door door--l"><div class="face front"><div class="seal half" aria-hidden="true"></div></div><div class="face back"></div></div>
-  <div class="door door--r"><div class="face front"><div class="seal half" aria-hidden="true"></div></div><div class="face back"></div></div>
+  <div class="door door--l">
+    <div class="face front">
+      <svg class="dc dc--t" aria-hidden="true"><use href="#corner"/></svg>
+      <svg class="dc dc--b" aria-hidden="true"><use href="#corner"/></svg>
+      <div class="band"><span class="band-name">Siddesh</span></div>
+      <div class="seal half" aria-hidden="true"></div>
+    </div>
+    <div class="face back"></div>
+  </div>
+  <div class="door door--r">
+    <div class="face front">
+      <svg class="dc dc--t" aria-hidden="true"><use href="#corner"/></svg>
+      <svg class="dc dc--b" aria-hidden="true"><use href="#corner"/></svg>
+      <div class="band"><span class="band-name">Sandhya</span></div>
+      <div class="seal half" aria-hidden="true"></div>
+    </div>
+    <div class="face back"></div>
+  </div>
+
+  <p class="cover-invoc">॥ Shree Kuladevata Prasanna ॥</p>
   <button class="seal whole" id="openBtn" type="button" aria-label="Open the wedding invitation of Siddesh and Sandhya">
     <span class="seal-in">
-      <svg class="seal-ico" viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M15 2c-2.6 3-2.6 9 0 13 2.6-4 2.6-10 0-13z" fill="currentColor" fill-opacity=".18"/><path d="M15 15c-4.6-.2-8-3.2-9.2-7.6 4.3.4 7.9 3.2 9.2 7.6zM15 15c4.6-.2 8-3.2 9.2-7.6-4.3.4-7.9 3.2-9.2 7.6z"/><path d="M3 19c7-3 17-3 24 0"/></svg>
+      <svg class="seal-ico" viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" aria-hidden="true"><path d="M15 2c-2.6 3-2.6 9 0 13 2.6-4 2.6-10 0-13z" fill="currentColor" fill-opacity=".16"/><path d="M15 15c-4.6-.2-8-3.2-9.2-7.6 4.3.4 7.9 3.2 9.2 7.6zM15 15c4.6-.2 8-3.2 9.2-7.6-4.3.4-7.9 3.2-9.2 7.6z"/><path d="M3 19c7-3 17-3 24 0"/></svg>
+      <span class="seal-mono"><i>S</i><b>&amp;</b><i>S</i></span>
       <span class="seal-rule"></span>
-      <span class="seal-tap">Tap to open</span>
-      <span class="seal-rule"></span>
-      <span class="seal-mono">S&amp;S</span>
+      <span class="seal-date">25 · 02 · 2027</span>
     </span>
   </button>
   <p class="cover-guest" id="coverGuest" hidden><span class="cg-name" id="coverGuestName"></span><span class="cg-sub">you are warmly invited</span></p>
-  <p class="cover-hint" id="coverHint">Siddesh &amp; Sandhya · 25 · 02 · 2027</p>
+  <p class="cover-hint" id="coverHint"><span>Tap the seal to open</span></p>
   <div class="burst" aria-hidden="true"></div>
 </div>
 
@@ -56,14 +73,16 @@
      ================================================================= -->
 <main class="wrap" id="invite" tabindex="-1">
   <article class="card" aria-labelledby="couple">
-    <svg class="corner corner--tl" viewBox="0 0 44 44" aria-hidden="true"><use href="#orn" width="44" height="44"/></svg>
-    <svg class="corner corner--tr" viewBox="0 0 44 44" aria-hidden="true"><use href="#orn" width="44" height="44"/></svg>
-    <svg class="corner corner--bl" viewBox="0 0 44 44" aria-hidden="true"><use href="#orn" width="44" height="44"/></svg>
-    <svg class="corner corner--br" viewBox="0 0 44 44" aria-hidden="true"><use href="#orn" width="44" height="44"/></svg>
+    <svg class="corner corner--tl" aria-hidden="true"><use href="#corner"/></svg>
+    <svg class="corner corner--tr" aria-hidden="true"><use href="#corner"/></svg>
+    <svg class="corner corner--bl" aria-hidden="true"><use href="#corner"/></svg>
+    <svg class="corner corner--br" aria-hidden="true"><use href="#corner"/></svg>
 
     <!-- Left: the couple, the muhurtham and the countdown -->
     <section class="col col--couple">
       <img class="garland rv" src="assets/garland.svg" alt="" width="640" height="214">
+      <!-- The couple's photograph appears here automatically once assets/couple.jpg is added -->
+      <figure class="photo rv" id="photo" hidden><img src="assets/couple.jpg" alt="Siddesh and Sandhya" width="800" height="1000" decoding="async"></figure>
       <p class="guest rv" id="cardGuest" hidden>Dear <span id="cardGuestName"></span>,</p>
       <p class="invoc rv">॥ Shree Kuladevata Prasanna ॥</p>
       <p class="hosts rv">Sou. Sneha &amp; Shri. Girish N. Kamat</p>
@@ -78,7 +97,8 @@
       <div class="fleuron rv" aria-hidden="true"><svg viewBox="0 0 34 14"><use href="#flr" width="34" height="14"/></svg></div>
       <p class="label rv">Wedding Muhurtham</p>
       <p class="date rv"><time datetime="2027-02-25T11:35+05:30">25 · 02 · 2027</time></p>
-      <p class="when rv"><span class="nw">Thursday · 11:35 a.m.</span> <span class="sep">·</span> <span class="nw">Sanghanikethana, Mangaluru</span></p>
+      <p class="when rv">Thursday · 11:35 a.m.</p>
+      <p class="venue rv"><span class="venue-name">Sanghanikethana</span> <span class="venue-hall">(Sumangala Hall)</span><br>Pratapnagara, Mannagudda, <span class="nw">Mangaluru – 575 003</span></p>
 
       <div class="countdown rv" id="countdown" data-target="2027-02-25T11:35:00+05:30" aria-label="Time left until the wedding muhurtham">
         <div class="cd"><b data-u="d">00</b><span>Days</span></div>
@@ -88,57 +108,126 @@
       </div>
       <p class="cd-done" id="cdDone" hidden></p>
 
-      <div class="std rv">
-        <button class="pill" id="stdBtn" type="button" aria-expanded="false" aria-controls="stdMenu">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="1.5" y="3" width="13" height="11.5" rx="2"/><path d="M1.5 6.5h13M5 1.5v3M11 1.5v3"/></svg>
-          Save the date
-        </button>
-        <div class="std-menu" id="stdMenu" hidden>
-          <a id="gcal" href="https://calendar.google.com/" target="_blank" rel="noopener">Google Calendar</a>
-          <button id="icsBtn" type="button">Apple / Outlook (all four days)</button>
+      <div class="actions rv">
+        <div class="std">
+          <button class="pill" id="stdBtn" type="button" aria-expanded="false" aria-controls="stdMenu">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><rect x="1.5" y="3" width="13" height="11.5" rx="2"/><path d="M1.5 6.5h13M5 1.5v3M11 1.5v3"/></svg>
+            Save the date
+          </button>
+          <div class="std-menu" id="stdMenu" hidden>
+            <a id="gcal" href="https://calendar.google.com/" target="_blank" rel="noopener">Google Calendar · the wedding</a>
+            <button id="icsBtn" type="button">Apple / Outlook · all six celebrations</button>
+          </div>
         </div>
+        <a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Sanghanikethana+Sumangala+Hall+Mannagudda+Mangaluru" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M8 15s5-4.4 5-8.5A5 5 0 0 0 3 6.5C3 10.6 8 15 8 15z"/><circle cx="8" cy="6.5" r="1.8"/></svg>
+          Directions
+        </a>
       </div>
     </section>
 
-    <!-- Right: the celebrations, venue and blessings -->
+    <!-- Right: the celebrations, grouped by city -->
     <section class="col col--events">
       <div class="fleuron rv" aria-hidden="true"><svg viewBox="0 0 34 14"><use href="#flr" width="34" height="14"/></svg></div>
       <h2 class="script-h rv">Celebrations</h2>
+      <p class="trip rv">Belgaum &amp; Mangaluru · 22 – 27 February 2027</p>
+      <p class="hint rv">Tap a celebration for timings, venue and map</p>
 
-      <!-- Each celebration: data-date (YYYY-MM-DD), optional data-time (24h, IST) and data-venue drive the
-           "Up next" tags and the calendar file. Keep them in step with the visible text. -->
-      <ol class="events">
-        <li class="ev rv" data-title="Devkarya &amp; Mehendi" data-date="2027-02-22">
-          <span class="ev-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4.5c-2.7 3.1-2.8 6.1 0 8.4 2.8-2.3 2.7-5.3 0-8.4z" fill="currentColor" fill-opacity=".22"/><path d="M4 17.2h24c-1.4 4.9-6.1 7.6-12 7.6S5.4 22.1 4 17.2z"/><path d="M7.5 17.2c1.6-1.6 4.9-2.6 8.5-2.6s6.9 1 8.5 2.6"/><path d="M12.4 24.6l-1.4 3.2h10l-1.4-3.2"/></svg></span>
-          <span class="ev-name">Devkarya &amp; Mehendi</span>
-          <span class="ev-meta"><span class="ev-date">22 Feb 2027 · Monday</span></span>
-        </li>
-        <li class="ev rv" data-title="Engagement" data-date="2027-02-24">
-          <span class="ev-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12.3" cy="19.5" r="7"/><circle cx="19.7" cy="19.5" r="7"/><path d="M12.3 12.5l-2.4-2.6 2.4-3 2.4 3z" fill="currentColor" fill-opacity=".22"/><path d="M9.9 9.9h4.8"/></svg></span>
-          <span class="ev-name">Engagement</span>
-          <span class="ev-meta"><span class="ev-date">24 Feb 2027 · Wednesday</span></span>
-        </li>
-        <li class="ev ev--main rv" data-title="Wedding" data-date="2027-02-25" data-time="11:35" data-end="14:30" data-venue="Sanghanikethana (Sumangala Hall), Pratapnagara, Mannagudda, Mangaluru 575003" data-note="Wedding Muhurtham at 11:35 a.m.">
-          <span class="ev-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="8.3" r="3.1" fill="currentColor" fill-opacity=".22"/><path d="M13.2 11.6c-2.5-.5-4.4-2-5.1-4.1 2.4-.2 4.4.8 5.6 2.7M18.8 11.6c2.5-.5 4.4-2 5.1-4.1-2.4-.2-4.4.8-5.6 2.7"/><path d="M10.2 13.6h11.6"/><path d="M11.2 13.6c-4.6 2.1-6.1 7.3-3 11.9h15.6c3.1-4.6 1.6-9.8-3-11.9"/><path d="M8.6 19.6h14.8" stroke-dasharray="1.2 2"/></svg></span>
-          <span class="ev-name">Wedding</span>
-          <span class="ev-meta"><span class="ev-date">25 Feb 2027 · Thursday</span><span class="ev-place">Muhurtham 11:35 a.m. · Sanghanikethana</span></span>
-        </li>
-        <li class="ev rv" data-title="Satyanarayana Pooja &amp; Reception" data-date="2027-02-27">
-          <span class="ev-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6.5c-3 3.4-3 10.2 0 14.3 3-4.1 3-10.9 0-14.3z" fill="currentColor" fill-opacity=".22"/><path d="M16 20.8c-5-.2-8.8-3.7-10.1-8.6 4.7.4 8.7 3.7 10.1 8.6zM16 20.8c5-.2 8.8-3.7 10.1-8.6-4.7.4-8.7 3.7-10.1 8.6z"/><path d="M6.5 25.2c5.6-2.5 13.4-2.5 19 0"/></svg></span>
-          <span class="ev-name">Satyanarayana Pooja &amp; Reception</span>
-          <span class="ev-meta"><span class="ev-date">27 Feb 2027 · Saturday</span></span>
-        </li>
-      </ol>
+      <!-- Each celebration: data-date (YYYY-MM-DD) and, once known, data-time (24-hour IST, e.g. 18:30)
+           drive the "Up next" tags and the calendar file. When a time is confirmed, replace
+           "Time to be announced" in the same celebration too. -->
+      <div class="city city--blg rv">
+        <p class="city-h"><svg aria-hidden="true"><use href="#pin"/></svg><span>Belgaum</span></p>
+        <ol class="events">
+          <li class="ev" data-title="Devkarya" data-date="2027-02-22" data-venue="Belgaum">
+            <button class="ev-head" type="button" aria-expanded="false" aria-controls="ev-1">
+              <span class="ev-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4.5c-2.7 3.1-2.8 6.1 0 8.4 2.8-2.3 2.7-5.3 0-8.4z" fill="currentColor" fill-opacity=".2"/><path d="M4 17.2h24c-1.4 4.9-6.1 7.6-12 7.6S5.4 22.1 4 17.2z"/><path d="M7.5 17.2c1.6-1.6 4.9-2.6 8.5-2.6s6.9 1 8.5 2.6"/><path d="M12.4 24.6l-1.4 3.2h10l-1.4-3.2"/></svg></span>
+              <span class="ev-main"><span class="ev-name">Devkarya</span><span class="ev-sub">Belgaum</span></span>
+              <span class="ev-date">Mon, 22 Feb</span>
+              <svg class="ev-chev" aria-hidden="true"><use href="#chev"/></svg>
+            </button>
+            <div class="ev-body" id="ev-1"><div class="ev-in"><dl>
+              <div><dt>When</dt><dd>Monday, 22 February 2027 · <span class="tba">Time to be announced</span></dd></div>
+              <div><dt>Where</dt><dd>Belgaum</dd></div>
+            </dl></div></div>
+          </li>
+          <li class="ev" data-title="Mehendi" data-date="2027-02-22" data-venue="Belgaum">
+            <button class="ev-head" type="button" aria-expanded="false" aria-controls="ev-2">
+              <span class="ev-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 28.5C9.4 28.5 6.5 24.6 6.5 20.4c0-5.6 4.8-8.6 8.5-11 2.3-1.5 3.8-3.4 3.9-5.9 3.9 2.6 6.1 6.9 6.1 11.5 0 7.6-4.6 13.5-10.4 13.5z"/><path d="M14.8 24.6c-2.8 0-4.4-2-4.4-4.3 0-3 2.4-4.8 4.6-6.3.6 2.7 2.7 4.2 2.7 6.6 0 2.3-1.3 4-2.9 4z" fill="currentColor" fill-opacity=".2"/><circle cx="21.6" cy="17.4" r=".9" fill="currentColor"/><circle cx="20.4" cy="21.6" r=".9" fill="currentColor"/><circle cx="18.6" cy="25.2" r=".9" fill="currentColor"/></svg></span>
+              <span class="ev-main"><span class="ev-name">Mehendi</span><span class="ev-sub">Belgaum</span></span>
+              <span class="ev-date">Mon, 22 Feb</span>
+              <svg class="ev-chev" aria-hidden="true"><use href="#chev"/></svg>
+            </button>
+            <div class="ev-body" id="ev-2"><div class="ev-in"><dl>
+              <div><dt>When</dt><dd>Monday, 22 February 2027 · <span class="tba">Time to be announced</span></dd></div>
+              <div><dt>Where</dt><dd>Belgaum</dd></div>
+            </dl></div></div>
+          </li>
+        </ol>
+      </div>
 
-      <div class="fleuron rv" aria-hidden="true"><svg viewBox="0 0 34 14"><use href="#flr" width="34" height="14"/></svg></div>
-      <h2 class="script-h rv">The Venue</h2>
-      <p class="venue-name rv">Sanghanikethana</p>
-      <p class="venue-hall rv">Sumangala Hall</p>
-      <p class="venue-addr rv">Pratapnagara, Mannagudda,<br>Mangaluru – 575 003</p>
-      <a class="pill rv" href="https://www.google.com/maps/search/?api=1&amp;query=Sanghanikethana+Sumangala+Hall+Mannagudda+Mangaluru" target="_blank" rel="noopener">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M8 15s5-4.4 5-8.5A5 5 0 0 0 3 6.5C3 10.6 8 15 8 15z"/><circle cx="8" cy="6.5" r="1.8"/></svg>
-        View on map
-      </a>
+      <div class="city city--mlr rv">
+        <p class="city-h"><svg aria-hidden="true"><use href="#pin"/></svg><span>Mangaluru</span></p>
+        <ol class="events">
+          <li class="ev" data-title="Engagement" data-date="2027-02-24" data-venue="T V Raman Pai Convention Centre, Kodailbail, Mangaluru 575003">
+            <button class="ev-head" type="button" aria-expanded="false" aria-controls="ev-3">
+              <span class="ev-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12.3" cy="19.5" r="7"/><circle cx="19.7" cy="19.5" r="7"/><path d="M12.3 12.5l-2.4-2.6 2.4-3 2.4 3z" fill="currentColor" fill-opacity=".2"/><path d="M9.9 9.9h4.8"/></svg></span>
+              <span class="ev-main"><span class="ev-name">Engagement</span><span class="ev-sub">T V Raman Pai Convention Centre</span></span>
+              <span class="ev-date">Wed, 24 Feb</span>
+              <svg class="ev-chev" aria-hidden="true"><use href="#chev"/></svg>
+            </button>
+            <div class="ev-body" id="ev-3"><div class="ev-in"><dl>
+              <div><dt>When</dt><dd>Wednesday, 24 February 2027 · <span class="tba">Time to be announced</span></dd></div>
+              <div><dt>Where</dt><dd>T V Raman Pai Convention Centre<br>Kodailbail, Mangaluru – 575 003</dd></div>
+            </dl>
+            <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=T+V+Raman+Pai+Convention+Centre+Kodailbail+Mangaluru+575003" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#pin"/></svg>Open in Google Maps</a></div></div>
+          </li>
+          <li class="ev ev--main" data-title="Wedding" data-date="2027-02-25" data-time="11:35" data-end="14:30" data-venue="Sanghanikethana (Sumangala Hall), Pratapnagara, Mannagudda, Mangaluru 575003" data-note="Wedding Muhurtham at 11:35 a.m.">
+            <button class="ev-head" type="button" aria-expanded="false" aria-controls="ev-4">
+              <span class="ev-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="8.3" r="3.1" fill="currentColor" fill-opacity=".2"/><path d="M13.2 11.6c-2.5-.5-4.4-2-5.1-4.1 2.4-.2 4.4.8 5.6 2.7M18.8 11.6c2.5-.5 4.4-2 5.1-4.1-2.4-.2-4.4.8-5.6 2.7"/><path d="M10.2 13.6h11.6"/><path d="M11.2 13.6c-4.6 2.1-6.1 7.3-3 11.9h15.6c3.1-4.6 1.6-9.8-3-11.9"/><path d="M8.6 19.6h14.8" stroke-dasharray="1.2 2"/></svg></span>
+              <span class="ev-main"><span class="ev-name">Wedding</span><span class="ev-sub">Muhurtham 11:35 a.m. · Sanghanikethana</span></span>
+              <span class="ev-date">Thu, 25 Feb</span>
+              <svg class="ev-chev" aria-hidden="true"><use href="#chev"/></svg>
+            </button>
+            <div class="ev-body" id="ev-4"><div class="ev-in"><dl>
+              <div><dt>When</dt><dd>Thursday, 25 February 2027 · Muhurtham 11:35 a.m.</dd></div>
+              <div><dt>Where</dt><dd>Sanghanikethana (Sumangala Hall)<br>Pratapnagara, Mannagudda, Mangaluru – 575 003</dd></div>
+            </dl>
+            <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Sanghanikethana+Sumangala+Hall+Mannagudda+Mangaluru" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#pin"/></svg>Open in Google Maps</a></div></div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="city city--blg rv">
+        <p class="city-h"><svg aria-hidden="true"><use href="#pin"/></svg><span>Belgaum</span></p>
+        <ol class="events">
+          <li class="ev" data-title="Satyanarayana Pooja" data-date="2027-02-27" data-venue="Belgaum">
+            <button class="ev-head" type="button" aria-expanded="false" aria-controls="ev-5">
+              <span class="ev-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6.5c-3 3.4-3 10.2 0 14.3 3-4.1 3-10.9 0-14.3z" fill="currentColor" fill-opacity=".2"/><path d="M16 20.8c-5-.2-8.8-3.7-10.1-8.6 4.7.4 8.7 3.7 10.1 8.6zM16 20.8c5-.2 8.8-3.7 10.1-8.6-4.7.4-8.7 3.7-10.1 8.6z"/><path d="M6.5 25.2c5.6-2.5 13.4-2.5 19 0"/></svg></span>
+              <span class="ev-main"><span class="ev-name">Satyanarayana Pooja</span><span class="ev-sub">Belgaum</span></span>
+              <span class="ev-date">Sat, 27 Feb</span>
+              <svg class="ev-chev" aria-hidden="true"><use href="#chev"/></svg>
+            </button>
+            <div class="ev-body" id="ev-5"><div class="ev-in"><dl>
+              <div><dt>When</dt><dd>Saturday, 27 February 2027 · <span class="tba">Time to be announced</span></dd></div>
+              <div><dt>Where</dt><dd>Belgaum</dd></div>
+            </dl></div></div>
+          </li>
+          <li class="ev" data-title="Reception" data-date="2027-02-27" data-venue="City Hall, Belgaum">
+            <button class="ev-head" type="button" aria-expanded="false" aria-controls="ev-6">
+              <span class="ev-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4.5l1.9 5.6 5.6 1.9-5.6 1.9L15 19.5l-1.9-5.6-5.6-1.9 5.6-1.9z" fill="currentColor" fill-opacity=".2"/><path d="M24 17.5l1 2.8 2.8 1-2.8 1-1 2.8-1-2.8-2.8-1 2.8-1zM9 21l.8 2.2 2.2.8-2.2.8L9 27l-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>
+              <span class="ev-main"><span class="ev-name">Reception</span><span class="ev-sub">City Hall, Belgaum</span></span>
+              <span class="ev-date">Sat, 27 Feb</span>
+              <svg class="ev-chev" aria-hidden="true"><use href="#chev"/></svg>
+            </button>
+            <div class="ev-body" id="ev-6"><div class="ev-in"><dl>
+              <div><dt>When</dt><dd>Saturday, 27 February 2027 · <span class="tba">Time to be announced</span></dd></div>
+              <div><dt>Where</dt><dd>City Hall, Belgaum</dd></div>
+            </dl>
+            <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=City+Hall+Belgaum" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#pin"/></svg>Open in Google Maps</a></div></div>
+          </li>
+        </ol>
+      </div>
 
       <div class="compl rv">
         <p class="label">With best compliments from</p>
@@ -149,13 +238,6 @@
       <p class="love rv">With love</p>
     </section>
   </article>
-
-  <footer class="foot">
-    <button class="ghost" id="shareBtn" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="3.5" r="2"/><circle cx="4" cy="8" r="2"/><circle cx="12" cy="12.5" r="2"/><path d="M5.8 7l4.4-2.5M5.8 9l4.4 2.5"/></svg>Share invitation</button>
-    <a class="ghost" id="waBtn" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M2.2 13.8l.9-3A6 6 0 1 1 5.3 13z"/><path d="M6 5.4c.2 1.9 2.4 4.2 4.5 4.5l.8-.9-1.2-.7-.6.5c-.8-.3-1.8-1.3-2.1-2.1l.5-.6-.7-1.2z" fill="currentColor"/></svg>Send on WhatsApp</a>
-    <a class="ghost" id="pdfBtn" href="assets/invitation-card.pdf" target="_blank" rel="noopener" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z"/><path d="M9.5 1.5v3h3M5.5 8.5h5M5.5 11h5"/></svg>Printed card</a>
-    <button class="ghost" id="replayBtn" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4"/><path d="M2.5 1.8v2.8h2.8"/></svg>Close the card</button>
-  </footer>
 </main>
 
 <!-- Personal link maker: open the site with #make-links at the end of the address -->
@@ -179,7 +261,9 @@
 <!-- shared drawings -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="flr" viewBox="0 0 34 14"><g fill="currentColor"><path d="M17 1.2c-2.2 2.4-2.2 7.4 0 10.4 2.2-3 2.2-8 0-10.4z"/><path d="M17 11.6c-3.4-.3-6-2.5-6.9-5.7 3.1.3 5.8 2.4 6.9 5.7zM17 11.6c3.4-.3 6-2.5 6.9-5.7-3.1.3-5.8 2.4-6.9 5.7z" opacity=".55"/><circle cx="4" cy="8" r="1.2"/><circle cx="30" cy="8" r="1.2"/></g></symbol>
-  <symbol id="orn" viewBox="0 0 44 44"><g fill="currentColor"><circle cx="17" cy="17" r="1.9"/><path d="M20.5 16.2c4.2-4.3 9.6-5.3 14.4-3.8-3.4 3.6-8.9 5.2-14.4 3.8z" opacity=".55"/><path d="M16.2 20.5c-1.5 5.8-.5 11.2 3.8 14.4 1.5-4.8.5-10.2-3.8-14.4z" opacity=".55"/><circle cx="38.5" cy="11.2" r="1.1"/><circle cx="11.2" cy="38.5" r="1.1"/></g></symbol>
+  <symbol id="pin" viewBox="0 0 16 16"><path d="M8 15s5-4.4 5-8.5A5 5 0 0 0 3 6.5C3 10.6 8 15 8 15z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="6.5" r="1.7" fill="currentColor"/></symbol>
+  <symbol id="chev" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="corner" viewBox="0 0 120 120"><path d="M24,12Q60,2 112,9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><path d="M0,0C3.4,-4.8 9.4,-3.8 13.5,0C9.4,3 3.4,4.5 0,0Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width=".8" transform="translate(40.6,8.4) rotate(39)"/><path d="M0,0C3.1,-4.4 8.6,-3.5 12.3,0C8.6,2.8 3.1,4.1 0,0Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width=".8" transform="translate(53.7,6.9) rotate(-52.8)"/><path d="M0,0C2.8,-4 7.9,-3.2 11.2,0C7.9,2.5 2.8,3.7 0,0Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width=".8" transform="translate(67.5,6.2) rotate(46.9)"/><path d="M0,0C2.5,-3.6 7.1,-2.8 10.1,0C7.1,2.3 2.5,3.3 0,0Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width=".8" transform="translate(82.2,6.3) rotate(-45.7)"/><path d="M0,0C2.3,-3.3 6.4,-2.6 9.1,0C6.4,2 2.3,3 0,0Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width=".8" transform="translate(95.8,7.2) rotate(52.9)"/><circle cx="112" cy="9" r="1.7" fill="currentColor"/><circle cx="107.8" cy="12.6" r="1" fill="currentColor"/><path d="M12,24Q2,60 9,112" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><path d="M0,0C3.4,-4.8 9.4,-3.8 13.5,0C9.4,3 3.4,4.5 0,0Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width=".8" transform="translate(8.4,40.6) rotate(51)"/><path d="M0,0C3.1,-4.4 8.6,-3.5 12.3,0C8.6,2.8 3.1,4.1 0,0Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width=".8" transform="translate(6.9,53.7) rotate(142.8)"/><path d="M0,0C2.8,-4 7.9,-3.2 11.2,0C7.9,2.5 2.8,3.7 0,0Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width=".8" transform="translate(6.2,67.5) rotate(43.1)"/><path d="M0,0C2.5,-3.6 7.1,-2.8 10.1,0C7.1,2.3 2.5,3.3 0,0Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width=".8" transform="translate(6.3,82.2) rotate(135.7)"/><path d="M0,0C2.3,-3.3 6.4,-2.6 9.1,0C6.4,2 2.3,3 0,0Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width=".8" transform="translate(7.2,95.8) rotate(37.1)"/><circle cx="9" cy="112" r="1.7" fill="currentColor"/><circle cx="12.6" cy="107.8" r="1" fill="currentColor"/><g transform="translate(19,19) rotate(-45)" stroke="currentColor" stroke-width=".9" stroke-linejoin="round"><path d="M0,0C-5.4,-4.5 -3.3,-12.3 0,-15C3.3,-12.3 5.4,-4.5 0,0Z" fill="currentColor" fill-opacity=".35" transform="rotate(180)"/><path d="M0,0C-4.8,-3.6 -3,-9.8 0,-12C3,-9.8 4.8,-3.6 0,0Z" fill="currentColor" fill-opacity=".22" transform="rotate(130)"/><path d="M0,0C-4.8,-3.6 -3,-9.8 0,-12C3,-9.8 4.8,-3.6 0,0Z" fill="currentColor" fill-opacity=".22" transform="rotate(230)"/><path d="M0,0C-4,-2.7 -2.5,-7.4 0,-9C2.5,-7.4 4,-2.7 0,0Z" fill="none" transform="rotate(95)"/><path d="M0,0C-4,-2.7 -2.5,-7.4 0,-9C2.5,-7.4 4,-2.7 0,0Z" fill="none" transform="rotate(265)"/></g><path d="M33,33L41,41" stroke="currentColor" stroke-width=".8" stroke-dasharray="1 3" stroke-linecap="round"/></symbol>
 </svg>
 
 <script src="assets/app.js"></script>

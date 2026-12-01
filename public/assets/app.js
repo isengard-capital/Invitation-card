@@ -17,10 +17,9 @@
   const cover = $('#cover');
   const openBtn = $('#openBtn');
   const baseUrl = location.href.split(/[?#]/)[0];
-  // Inside a preview frame the page cannot know its public address or start downloads,
-  // so the share and calendar-file options are only offered when the site is opened directly.
+  // Inside a preview frame the page cannot start downloads, so the calendar file is offered only on the real site.
   const framed = (() => { try { return window.top !== window.self; } catch { return true; } })();
-  if (framed) ['#shareBtn', '#waBtn', '#icsBtn'].forEach(s => { const el = document.querySelector(s); if (el) el.hidden = true; });
+  if (framed) $('#icsBtn').hidden = true;
 
   const reveal = () => { root.classList.remove('is-closed'); root.classList.add('is-open', 'is-done'); cover.hidden = true; };
   addEventListener('error', () => { if (!cover.hidden && !root.classList.contains('is-opening')) reveal(); });
@@ -50,10 +49,14 @@
   if (guest) {
     $('#coverGuestName').textContent = 'Dear ' + guest;
     $('#coverGuest').hidden = false;
-    $('#coverHint').hidden = true;
     $('#cardGuestName').textContent = guest;
     $('#cardGuest').hidden = false;
   }
+
+  // --- the couple's photo appears once assets/couple.jpg exists -------
+  const photo = $('#photo'), photoImg = $('#photo img');
+  const showPhoto = () => { if (photoImg.naturalWidth > 0) { photo.hidden = false; $('.card').classList.add('has-photo'); } };
+  if (photoImg.complete) showPhoto(); else photoImg.addEventListener('load', showPhoto);
 
   // --- music (optional) ---------------------------------------------
   let audio = null;
@@ -94,27 +97,13 @@
       root.classList.remove('is-closed');
       root.classList.add('is-open');
       $('#invite').focus({ preventScroll: true });
-    }, reduce ? 0 : 90);
-    if (!reduce) setTimeout(petals, 380);
-    setTimeout(() => { cover.hidden = true; root.classList.add('is-done'); }, reduce ? 650 : 2300);
+    }, reduce ? 0 : 120);
+    if (!reduce) setTimeout(petals, 650);
+    setTimeout(() => { cover.hidden = true; root.classList.add('is-done'); }, reduce ? 650 : 2900);
   }
   cover.addEventListener('click', openCard);
   addEventListener('keydown', e => {
     if (!opened && (e.key === 'Enter' || e.key === ' ') && document.activeElement === document.body) { e.preventDefault(); openCard(); }
-  });
-
-  $('#replayBtn').addEventListener('click', () => {
-    root.classList.add('no-anim');
-    scrollTo(0, 0);
-    root.classList.remove('is-opening', 'is-open', 'is-done');
-    root.classList.add('is-closed');
-    cover.hidden = false;
-    void cover.offsetWidth;
-    root.classList.remove('no-anim');
-    opened = false;
-    if (audio && !audio.paused) fadeTo(0, 500);
-    if (cover.animate) cover.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, easing: 'ease-out' });
-    openBtn.focus({ preventScroll: true });
   });
 
   // --- falling petals --------------------------------------------------
@@ -128,30 +117,30 @@
     const size = () => { W = c.width = innerWidth * dpr; H = c.height = innerHeight * dpr; };
     size();
     addEventListener('resize', size);
-    const colours = ['#fffaf3', '#f8dfe3', '#f2c3cf', '#eaa9ba', '#f3e1a6', '#ffffff', '#f6d0d8'];
-    const count = innerWidth < 600 ? 30 : 54;
+    const colours = ['#fffaf2', '#f6e0e2', '#efcad2', '#f2e4c4', '#ffffff', '#e9d3a6'];
+    const count = innerWidth < 600 ? 22 : 40;
     const ps = Array.from({ length: count }, (_, i) => ({
       x: Math.random() * W,
       y: -Math.random() * H * 0.9 - 30 * dpr,
-      r: (5.5 + Math.random() * 7) * dpr,
-      vy: (1.1 + Math.random() * 1.5) * dpr,
-      ph: Math.random() * 6.28, sw: 0.5 + Math.random() * 1.3,
-      rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.06,
+      r: (5 + Math.random() * 6) * dpr,
+      vy: (0.8 + Math.random() * 1.1) * dpr,
+      ph: Math.random() * 6.28, sw: 0.4 + Math.random() * 1.1,
+      rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.045,
       fl: Math.random() * 6.28, col: colours[i % colours.length]
     }));
-    const t0 = performance.now(), LIFE = 8500;
+    const t0 = performance.now(), LIFE = 9500;
     (function frame(t) {
       const age = t - t0;
       x.clearRect(0, 0, W, H);
-      const fade = age > LIFE - 1800 ? Math.max(0, (LIFE - age) / 1800) : 1;
+      const fade = Math.min(1, age / 600) * (age > LIFE - 2200 ? Math.max(0, (LIFE - age) / 2200) : 1);
       for (const p of ps) {
-        p.y += p.vy; p.ph += 0.018 * p.sw; p.x += Math.sin(p.ph) * 0.9 * dpr;
-        p.rot += p.vr; p.fl += 0.035;
+        p.y += p.vy; p.ph += 0.016 * p.sw; p.x += Math.sin(p.ph) * 0.75 * dpr;
+        p.rot += p.vr; p.fl += 0.03;
         x.save();
-        x.globalAlpha = 0.92 * fade;
+        x.globalAlpha = 0.9 * fade;
         x.translate(p.x, p.y); x.rotate(p.rot); x.scale(1, 0.35 + 0.65 * Math.abs(Math.cos(p.fl)));
         x.fillStyle = p.col;
-        x.shadowColor = 'rgba(60,40,30,.18)'; x.shadowBlur = 3 * dpr; x.shadowOffsetY = 1 * dpr;
+        x.shadowColor = 'rgba(60,40,30,.16)'; x.shadowBlur = 3 * dpr; x.shadowOffsetY = 1 * dpr;
         x.beginPath();
         x.moveTo(0, -p.r);
         x.bezierCurveTo(p.r * 0.95, -p.r * 0.55, p.r * 0.7, p.r * 0.75, 0, p.r);
@@ -163,6 +152,16 @@
       else { x.clearRect(0, 0, W, H); c.hidden = true; removeEventListener('resize', size); }
     })(t0);
   }
+
+  // --- celebrations open and close --------------------------------------
+  $$('.ev-head').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const ev = btn.closest('.ev');
+      const open = !ev.classList.contains('is-open');
+      ev.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
 
   // --- countdown to the muhurtham --------------------------------------
   const cd = $('#countdown');
@@ -197,12 +196,12 @@
 
   // --- "Today" / "Up next" tags on the celebrations ---------------------
   const today = istDay(Date.now());
-  let marked = false;
-  $$('.ev').forEach(ev => {
+  const evs = $$('.ev');
+  const nextDate = evs.map(ev => ev.dataset.date).filter(d => d >= today).sort()[0];
+  evs.forEach(ev => {
     const d = ev.dataset.date;
     if (d < today) { ev.classList.add('is-past'); return; }
-    if (marked) return;
-    marked = true;
+    if (d !== nextDate) return;
     const days = Math.round((Date.parse(d) - Date.parse(today)) / 864e5);
     const label = days === 0 ? 'Today' : days <= 10 ? 'Up next' : '';
     if (label) {
@@ -213,7 +212,7 @@
     }
   });
 
-  // --- save the date: Google Calendar link + .ics with all four days ----
+  // --- save the date: Google Calendar link + .ics with every celebration -
   const stamp = ms => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
   const compact = d => d.replace(/-/g, '');
   function times(ev) {
@@ -239,13 +238,13 @@
   $('#icsBtn').addEventListener('click', () => {
     const now = stamp(Date.now());
     const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Siddesh and Sandhya//Wedding Invitation//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
-    $$('.ev').forEach((ev, i) => {
+    evs.forEach((ev, i) => {
       const t = times(ev);
       L.push('BEGIN:VEVENT', `UID:siddesh-sandhya-${ev.dataset.date}-${i}@wedding-invite`, `DTSTAMP:${now}`,
         t.allDay ? `DTSTART;VALUE=DATE:${t.s}` : `DTSTART:${t.s}`,
         t.allDay ? `DTEND;VALUE=DATE:${t.e}` : `DTEND:${t.e}`,
         `SUMMARY:${esc(`${ev.dataset.title} · ${COUPLE}`)}`,
-        `DESCRIPTION:${esc((ev.dataset.note ? ev.dataset.note + '\n' : '') + 'Invitation: ' + baseUrl)}`);
+        `DESCRIPTION:${esc((ev.dataset.note ? ev.dataset.note + '\n' : (t.allDay ? 'Time to be announced\n' : '')) + 'Invitation: ' + baseUrl)}`);
       if (ev.dataset.venue) L.push(`LOCATION:${esc(ev.dataset.venue)}`);
       L.push('END:VEVENT');
     });
@@ -266,32 +265,14 @@
     stdBtn.setAttribute('aria-expanded', String(open));
   });
   document.addEventListener('click', e => { if (!stdMenu.hidden && !e.target.closest('.std')) closeMenu(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape') { closeMenu(); } });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
-  // --- share -------------------------------------------------------------
+  // --- personal link maker (for the family): add #make-links to the address
   const wa = text => 'https://wa.me/?text=' + encodeURIComponent(text);
-  $('#waBtn').href = wa(`${SHARE_TEXT} ${baseUrl}`);
   async function copy(text, msg) {
     try { await navigator.clipboard.writeText(text); toast(msg); }
     catch { toast(text); }
   }
-  $('#shareBtn').addEventListener('click', async () => {
-    if (navigator.share) {
-      try { await navigator.share({ title: document.title, text: SHARE_TEXT, url: baseUrl }); return; }
-      catch (e) { if (e && e.name === 'AbortError') return; }
-    }
-    copy(baseUrl, 'Link copied. Paste it anywhere to share.');
-  });
-
-  // --- the printed card, shown only if the PDF is deployed alongside ------
-  const pdfBtn = $('#pdfBtn');
-  if (location.protocol.startsWith('http')) {
-    fetch(pdfBtn.getAttribute('href'), { method: 'HEAD' })
-      .then(r => { if (r.ok && (r.headers.get('content-type') || '').includes('pdf')) pdfBtn.hidden = false; })
-      .catch(() => {});
-  }
-
-  // --- personal link maker: add #make-links to the address ---------------
   const maker = $('#maker');
   const mkName = $('#mkName'), mkUrl = $('#mkUrl'), mkWa = $('#mkWa');
   const personal = () => mkName.value.trim() ? `${baseUrl}?to=${encodeURIComponent(mkName.value.trim())}` : baseUrl;

@@ -1,38 +1,51 @@
 # Siddesh & Sandhya · Wedding Invitation
 
-A one-page invitation website. Guests see a sealed sage-green card, tap the seal, and the card swings open. Inside are the couple and their families, a live countdown to the muhurtham (25 Feb 2027, 11:35 a.m. IST), all four celebrations, the venue with a map link, and Save the Date / Share buttons.
+A one-page invitation website. Guests see a sealed sage-green card held by an ivory band. They tap the seal and the card opens. Inside are:
+- the couple and their families
+- a live countdown to the muhurtham (25 Feb 2027, 11:35 a.m. IST)
+- all six celebrations, grouped by city (Belgaum, Mangaluru, Belgaum). Each one opens to show its time, venue and a Google Maps link.
 
-The site is plain HTML, CSS and JavaScript with no build tools, so any static host can serve it.
+It is plain HTML, CSS and JavaScript with no build tools, so any static host can serve it.
 
 ```
-render.yaml      Render blueprint (static site)
-build.sh         fixes the link-preview image address during the Render build
-public/          the website itself; this is the folder that gets published
+render.yaml      Render settings (static site)
+build.sh         fixes the WhatsApp preview-image address during the Render build
+public/          the website itself; this folder gets published
   index.html     ALL the wording guests read lives here
   og-image.jpg   picture shown when the link is pasted into WhatsApp
-  assets/        styles, script, artwork, fonts, the printed card PDF
+  assets/        styles, script, artwork, fonts
 ```
 
 ## Put it online with Render
 
-1. Create a new GitHub repository and upload everything in this folder: `render.yaml`, `build.sh`, `README.md` and the `public` folder.
-2. In the Render dashboard, choose **New → Blueprint**, connect that repository, and click **Apply**. Render reads `render.yaml` and creates the static site.
-3. After a minute or two you get an address like `https://siddesh-sandhya-wedding.onrender.com`. That is the link to send.
+1. Upload `render.yaml`, `build.sh`, `README.md` and the `public` folder to a GitHub repository. They must be at the top level, not inside another folder.
+2. In Render: **New → Static Site**, pick the repository, and enter:
+   - **Root Directory:** leave empty
+   - **Build Command:** `sh build.sh`
+   - **Publish Directory:** `public`
+3. Click **Create Static Site**. The name you choose becomes the link, e.g. `siddesh-weds-sandhya.onrender.com`.
 
-If you'd rather not use a Blueprint, choose **New → Static Site**, pick the repository, then set **Build Command** to `sh build.sh` and **Publish Directory** to `public`.
+Every change you commit to GitHub redeploys the site automatically, and the link stays the same.
 
-Any edit you push to GitHub redeploys automatically.
+## Updating an existing site
 
-Other hosts (Netlify, Vercel, GitHub Pages and so on) work too: publish the `public` folder. On those, open `public/index.html` and change `content="og-image.jpg"` to your full address, e.g. `content="https://your-site.com/og-image.jpg"`. Without it, WhatsApp shows the link with no picture.
+Upload the new `public` folder to the repository (**Add file → Upload files**, drag the folder in). Files with the same name are replaced. Then commit.
 
-## Changing details
+## Changing details (all in `public/index.html`)
 
-Everything below is in `public/index.html` unless noted.
-
-- **Adding a time or venue to Devkarya & Mehendi, Engagement, or the Pooja & Reception.** Each celebration is an `<li class="ev">`. Right after its date, add a line like `<span class="ev-place">6:30 p.m. · Hall name</span>` (copy the Wedding card's line). Also add `data-time="18:30"` (24-hour, IST) and `data-venue="Hall name, area, city"` to the `<li>` so calendar files carry it too.
+- **A celebration's time.** Search for the celebration's name, e.g. `Mehendi`. In its block:
+  - replace `<span class="tba">Time to be announced</span>` with the time, e.g. `6:30 p.m.`
+  - add the same time to the `<li ...>` line as `data-time="18:30"` (24-hour, IST), so it appears in calendar files
+- **A celebration's venue.** In the same block, change the text after `<dt>Where</dt>`, the small grey line under the name (`ev-sub`), and `data-venue="..."`. To add a map button, copy the `<a class="map" ...>` line from the Wedding block and change the place in its link.
 - **Muhurtham / countdown.** `data-target="2027-02-25T11:35:00+05:30"` on the countdown, plus the visible date and time text.
-- **Music.** Put an mp3 in `public/assets/` and set `const MUSIC = 'assets/music.mp3';` at the top of `public/assets/app.js`. It fades in when the card opens, and a small button appears to pause it.
-- **Printed card button.** It appears only when `public/assets/invitation-card.pdf` exists. Delete that file to hide the button.
+
+## Couple photo
+
+Save a photo as `public/assets/couple.jpg` (portrait works best, around 800 × 1000 pixels) and upload it. It appears automatically at the top of the card in an arched frame. Nothing else needs changing.
+
+## Music
+
+Put an mp3 in `public/assets/` and set `const MUSIC = 'assets/music.mp3';` at the top of `public/assets/app.js`. It fades in when the card opens, and a small button appears to pause it.
 
 ## Personal links for each guest
 
@@ -45,6 +58,6 @@ To make these without typing codes, open `https://your-site.onrender.com/#make-l
 ## Good to know
 
 - All dates and times are Indian Standard Time, so guests abroad see the correct countdown.
-- After a celebration's day passes it fades. In the last ten days the next one gets an "Up next" tag, and "Today" on the day. Once the muhurtham passes, the countdown changes to a thank-you message.
-- Visitors who have reduced motion turned on in their phone settings get a simple fade instead of the swinging card and falling petals.
-- Fonts (Great Vibes, Cormorant Garamond, Tiro Devanagari) are self-hosted under the SIL Open Font License.
+- In the last ten days, the next celebrations get an "Up next" tag, and "Today" on the day. Past ones fade. After the muhurtham, the countdown becomes a thank-you message.
+- Visitors who have reduced motion turned on in their phone settings get a simple fade instead of the opening animation and petals.
+- Fonts (Cormorant Garamond, Great Vibes, Tiro Devanagari) are self-hosted under the SIL Open Font License.
