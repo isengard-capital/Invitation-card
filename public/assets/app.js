@@ -43,6 +43,33 @@
   const longest = Math.max(...lists.map(l => l.length));
   for (let i = 0; i < longest; i++) lists.forEach(l => l[i] && l[i].style.setProperty('--i', i));
 
+  // --- the names write themselves on, one letter at a time -----------
+  function splitLetters(el) {
+    const text = el.textContent;
+    el.textContent = '';
+    return [...text].map(ch => {
+      const i = document.createElement('i');
+      i.textContent = ch;
+      el.append(i);
+      return i;
+    });
+  }
+  if (!reduce) {
+    // cover band: Siddesh | Sandhya
+    $$('.band-name').forEach(el =>
+      splitLetters(el).forEach((l, i) => l.style.setProperty('--d', (0.7 + i * 0.055).toFixed(3) + 's')));
+    // card names, cascading around the scripted "with"
+    let t = 0.95;
+    $$('.name').forEach((el, n) => {
+      const letters = splitLetters(el);
+      letters.forEach((l, i) => { l.style.transitionDelay = (t + i * 0.06).toFixed(3) + 's'; });
+      if (n === 0) {
+        $('.names').style.setProperty('--wd', (t + letters.length * 0.06 + 0.15).toFixed(2) + 's');
+        t += letters.length * 0.06 + 0.6;
+      }
+    });
+  }
+
   // --- personal greeting: add ?to=Ravi%20Mama%20%26%20Family to the link
   const qs = new URLSearchParams(location.search);
   const guest = (qs.get('to') || qs.get('guest') || '').replace(/\s+/g, ' ').trim().slice(0, 60);
@@ -86,11 +113,107 @@
     });
   }
 
+  // --- ambience: floating gold motes and drifting petals ---------------
+  // One gentle loop runs over the sealed cover; after the card opens, a
+  // quieter gold-dust loop runs behind the card. Both skip reduced motion,
+  // pause in background tabs, and cap devicePixelRatio at 2.
+  function ambience(canvas, o) {
+    if (!canvas || !canvas.getContext) return null;
+    const x = canvas.getContext('2d');
+    const k = Math.min(2, devicePixelRatio || 1);
+    let W = 0, H = 0, run = true, raf = 0;
+    const size = () => { W = canvas.width = innerWidth * k; H = canvas.height = innerHeight * k; };
+    size();
+    addEventListener('resize', size);
+    canvas.hidden = false;
+    const R = Math.random;
+    // pre-rendered glow dot, so each frame is just cheap drawImage calls
+    const spr = document.createElement('canvas');
+    {
+      const r = 24 * k; spr.width = spr.height = r * 2;
+      const g = spr.getContext('2d');
+      const gr = g.createRadialGradient(r, r, 0, r, r, r);
+      gr.addColorStop(0, 'rgba(255,243,205,1)');
+      gr.addColorStop(0.45, 'rgba(244,222,160,.34)');
+      gr.addColorStop(1, 'rgba(244,222,160,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, r * 2, r * 2);
+    }
+    const motes = Array.from({ length: o.motes }, () => ({
+      x: R() * innerWidth * k, y: R() * innerHeight * k, r: (0.8 + R() * 2) * k,
+      vy: (0.1 + R() * 0.22) * k, vx: (R() - 0.5) * 0.08 * k,
+      ph: R() * 6.28, tw: 0.008 + R() * 0.02
+    }));
+    const mk = fresh => ({
+      x: R() * W, y: fresh ? -20 * k : R() * H, r: (4.5 + R() * 5.5) * k,
+      vy: (0.32 + R() * 0.5) * k, ph: R() * 6.28, sw: 0.4 + R(),
+      rot: R() * 6.28, vr: (R() - 0.5) * 0.02, fl: R() * 6.28,
+      col: o.cols[(R() * o.cols.length) | 0]
+    });
+    const pets = Array.from({ length: o.petals }, () => mk(false));
+    (function frame() {
+      if (!run) return;
+      raf = requestAnimationFrame(frame);
+      if (document.hidden) return;
+      x.clearRect(0, 0, W, H);
+      for (const m of motes) {
+        m.y -= m.vy; m.x += m.vx; m.ph += m.tw;
+        if (m.y < -10 * k) { m.y = H + 10 * k; m.x = R() * W; }
+        if (m.x < -10 * k) m.x = W + 10 * k; else if (m.x > W + 10 * k) m.x = -10 * k;
+        const d = m.r * 6;
+        x.globalAlpha = o.glow * (0.3 + 0.7 * (0.5 + 0.5 * Math.sin(m.ph)));
+        x.drawImage(spr, m.x - d / 2, m.y - d / 2, d, d);
+      }
+      x.globalAlpha = 1;
+      for (let i = 0; i < pets.length; i++) {
+        let p = pets[i];
+        p.y += p.vy; p.ph += 0.014 * p.sw; p.x += Math.sin(p.ph) * 0.6 * k;
+        p.rot += p.vr; p.fl += 0.025;
+        if (p.y > H + 20 * k) p = pets[i] = mk(true);
+        x.save();
+        x.globalAlpha = 0.8;
+        x.translate(p.x, p.y); x.rotate(p.rot); x.scale(1, 0.35 + 0.65 * Math.abs(Math.cos(p.fl)));
+        x.fillStyle = p.col;
+        x.beginPath();
+        x.moveTo(0, -p.r);
+        x.bezierCurveTo(p.r * 0.95, -p.r * 0.55, p.r * 0.7, p.r * 0.75, 0, p.r);
+        x.bezierCurveTo(-p.r * 0.7, p.r * 0.75, -p.r * 0.95, -p.r * 0.55, 0, -p.r);
+        x.fill();
+        x.restore();
+      }
+    })();
+    return () => { run = false; cancelAnimationFrame(raf); removeEventListener('resize', size); x.clearRect(0, 0, W, H); canvas.hidden = true; };
+  }
+  const PETAL_COLS = ['#fffaf2', '#f6e0e2', '#efcad2', '#f2e4c4', '#e9d3a6'];
+  const small = innerWidth < 600;
+  let stopCover = null, stopDust = null;
+  if (!reduce) stopCover = ambience($('#petals'), { motes: small ? 14 : 26, petals: small ? 3 : 5, glow: 0.5, cols: PETAL_COLS });
+
+  // --- a soft light and the seal follow the pointer (desktop) ----------
+  if (!reduce && matchMedia('(pointer:fine)').matches) {
+    cover.addEventListener('pointermove', e => {
+      if (root.classList.contains('is-opening')) return;
+      const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
+      cover.classList.add('has-pointer');
+      cover.style.setProperty('--mx', (50 + nx * 100).toFixed(2) + '%');
+      cover.style.setProperty('--my', (46 + ny * 100).toFixed(2) + '%');
+      cover.style.setProperty('--sx', (nx * 14).toFixed(2) + 'px');
+      cover.style.setProperty('--sy', (ny * 10).toFixed(2) + 'px');
+    });
+    cover.addEventListener('pointerleave', () => {
+      cover.classList.remove('has-pointer');
+      cover.style.setProperty('--sx', '0px');
+      cover.style.setProperty('--sy', '0px');
+    });
+  }
+
   // --- opening the card ----------------------------------------------
   let opened = false;
   function openCard() {
     if (opened) return;
     opened = true;
+    if (stopCover) { stopCover(); stopCover = null; }
+    cover.style.setProperty('--sx', '0px');
+    cover.style.setProperty('--sy', '0px');
     root.classList.add('is-opening');
     playMusic();
     setTimeout(() => {
@@ -99,7 +222,11 @@
       $('#invite').focus({ preventScroll: true });
     }, reduce ? 0 : 120);
     if (!reduce) setTimeout(petals, 650);
-    setTimeout(() => { cover.hidden = true; root.classList.add('is-done'); }, reduce ? 650 : 2900);
+    setTimeout(() => {
+      cover.hidden = true;
+      root.classList.add('is-done');
+      if (!reduce && !stopDust) stopDust = ambience($('#dust'), { motes: small ? 12 : 22, petals: 0, glow: 0.4, cols: PETAL_COLS });
+    }, reduce ? 650 : 2900);
   }
   cover.addEventListener('click', openCard);
   addEventListener('keydown', e => {
