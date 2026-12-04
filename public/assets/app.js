@@ -102,16 +102,23 @@
     audio.play().then(() => { fadeTo(0.42); musicBtn.setAttribute('aria-pressed', 'true'); musicBtn.setAttribute('aria-label', 'Pause music'); })
       .catch(() => {});
   }
+  let userPaused = false;
   if (MUSIC) {
     audio = new Audio(MUSIC);
-    audio.loop = true;
+    audio.loop = true;        // repeats again and again, forever
     audio.preload = 'auto';   // start buffering while the cover is still closed
     audio.volume = 0;
     musicBtn.hidden = false;
     musicBtn.addEventListener('click', () => {
-      if (audio.paused) playMusic();
-      else { fadeTo(0, 500); musicBtn.setAttribute('aria-pressed', 'false'); musicBtn.setAttribute('aria-label', 'Play music'); }
+      if (audio.paused) { userPaused = false; playMusic(); }
+      else { userPaused = true; fadeTo(0, 500); musicBtn.setAttribute('aria-pressed', 'false'); musicBtn.setAttribute('aria-label', 'Play music'); }
     });
+    // Start the song the moment the site opens, where the browser allows it;
+    // browsers that block autoplay get it on the guest's very first tap or key press.
+    playMusic();
+    const kick = () => { if (!userPaused && audio.paused) playMusic(); };
+    ['pointerdown', 'touchend', 'keydown'].forEach(ev =>
+      document.addEventListener(ev, kick, { once: true, capture: true }));
   }
 
   // --- ambience: floating gold motes and drifting petals ---------------
