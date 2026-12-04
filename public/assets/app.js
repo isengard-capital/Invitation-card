@@ -3,7 +3,7 @@
 {
   // ------------------------------------------------------------------
   // Settings you may want to change
-  const MUSIC = '';              // e.g. 'assets/music.mp3' — plays softly once the card is opened
+  const MUSIC = 'assets/music.mp3';  // plays softly once the card is opened
   const COUPLE = 'Siddesh & Sandhya';
   const SHARE_TEXT = 'Siddesh & Sandhya are getting married on Thursday, 25 February 2027 in Mangaluru. Tap to open your invitation:';
   const IST = '+05:30';          // all dates and times on the card are Indian Standard Time
@@ -99,12 +99,13 @@
   }
   function playMusic() {
     if (!audio) return;
-    audio.play().then(() => { fadeTo(0.55); musicBtn.setAttribute('aria-pressed', 'true'); musicBtn.setAttribute('aria-label', 'Pause music'); })
+    audio.play().then(() => { fadeTo(0.42); musicBtn.setAttribute('aria-pressed', 'true'); musicBtn.setAttribute('aria-label', 'Pause music'); })
       .catch(() => {});
   }
   if (MUSIC) {
     audio = new Audio(MUSIC);
     audio.loop = true;
+    audio.preload = 'auto';   // start buffering while the cover is still closed
     audio.volume = 0;
     musicBtn.hidden = false;
     musicBtn.addEventListener('click', () => {
